@@ -9,3 +9,8 @@ synth/*.log
 __pycache__/
 .venv/
 sim/sim_result.txt
+# Vivado temporary files
+vivado*.jou
+vivado*.log
+.Xil/
+synth/nextpnr_*.json

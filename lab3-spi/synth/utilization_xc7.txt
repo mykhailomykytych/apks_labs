@@ -1,0 +1,26 @@
+
+5. Printing statistics.
+
+=== spi_master ===
+
+   Number of wires:                142
+   Number of wire bits:            250
+   Number of public wires:          46
+   Number of public wire bits:      98
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                174
+     BUFG                            1
+     CARRY4                          3
+     FDCE                           46
+     FDPE                            1
+     IBUF                           14
+     INV                            49
+     LUT2                            9
+     LUT3                           13
+     LUT4                            5
+     LUT5                           10
+     LUT6                            9
+     OBUF                           14
+
