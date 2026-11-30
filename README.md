@@ -2,7 +2,7 @@
 
 - Студент: **Микитич Михайло Васильович**
 - Група: **КІ-407**
-- Варіант: **6 — TypeScript, npm scripts, Vitest**
+- Варіант: **12 — TypeScript, npm scripts, Vitest**
 
 ## Опис
 
