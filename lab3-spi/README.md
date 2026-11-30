@@ -23,12 +23,19 @@
 - режим SPI задається входами `cpol`, `cpha` (режими 0–3).
 
 ## Запуск симуляції
-Потрібно: [Icarus Verilog](https://bleyer.org/icarus/) (Windows: встановлювач містить і GTKWave), Python 3 з `matplotlib` (необов'язково, лише для PNG).
+Потрібно: [Icarus Verilog](https://bleyer.org/icarus/) (у Windows під час встановлення поставити галочку
+«Add executable folder(s) to the user PATH»; інсталятор містить і GTKWave). Python з `matplotlib` — необов'язково, лише для PNG.
 
+### У VS Code
+1. Відкрити корінь репозиторію у VS Code і встановити рекомендовані розширення
+   (**Verilog-HDL/SystemVerilog** — підсвічування та перевірка коду, **VaporView** — перегляд осцилограм).
+2. **Terminal → Run Task… → Lab3: SPI simulation** (або `Ctrl+Shift+P` → *Tasks: Run Test Task*).
+3. Відкрити `lab3-spi/sim/tb_spi_master.vcd` — файл відкриється у VaporView; додати сигнали
+   `clk`, `rst_n`, `start`, `tx_data`, `ss_n`, `sclk`, `mosi`, `miso`, `rx_valid`, `rx_data`, `busy`, `done`.
+
+### У терміналі
 ```bash
 ./run_sim.sh        # Linux/macOS
 run_sim.bat         # Windows
 ```
 Очікуваний результат: `TEST PASSED: 57 checks, 0 errors`.
-Часові діаграми: відкрити `sim/tb_spi_master.vcd` у GTKWave або у VS Code
-(розширення **WaveTrace** / **Verilog-HDL/SystemVerilog**).
