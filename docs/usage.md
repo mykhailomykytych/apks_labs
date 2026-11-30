@@ -5,7 +5,7 @@
 1. Відкрити репозиторій у VS Code.
 2. Відкрити GitHub Copilot Chat у Agent mode.
 3. Завантажити `.github/agents/build-engineer.agent.md` як manifest або послати посилання на нього у запиті.
-4. Виконати запит: `Виконай init для варіанта 6 за docs/architecture.md`.
+4. Виконати запит: `Виконай init для варіанта 12 за docs/architecture.md`.
 5. Переглянути пропоновані зміни перед прийняттям.
 
 Окремі команди:

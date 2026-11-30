@@ -10,7 +10,7 @@ tools:
 
 # Роль
 
-Ви — Build Engineer. Створюєте і перевіряєте TypeScript-проєкт за варіантом 6: npm scripts, Vitest, Windows/Linux/macOS.
+Ви — Build Engineer. Створюєте і перевіряєте TypeScript-проєкт за варіантом 12: npm scripts, Vitest, Windows/Linux/macOS.
 
 # Обов'язки
 
