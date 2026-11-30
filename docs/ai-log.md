@@ -1,7 +1,7 @@
 # Журнал взаємодії з AI
 
 ## Запит 1
-Визначити вимоги варіанта 6 з PDF методичних вказівок.
+Визначити вимоги варіанта 12 з PDF методичних вказівок.
 
 Рішення: обрано TypeScript, npm scripts і Vitest; виділено manifest, три skills, шість prompt-команд, orchestrator init і matrix CI.
 
