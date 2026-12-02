@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lab3: SPI simulation",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/lab3-spi" },
+      "windows": { "command": "cmd", "args": ["/c", "run_sim.bat"] },
+      "linux": { "command": "./run_sim.sh" },
+      "osx": { "command": "./run_sim.sh" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lab3: open waveform in GTKWave",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/lab3-spi" },
+      "command": "gtkwave",
+      "args": ["sim/tb_spi_master.vcd"],
+      "problemMatcher": []
+    }
+  ]
+}
