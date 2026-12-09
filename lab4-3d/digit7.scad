@@ -1,70 +1,52 @@
-// Лабораторна робота №4 — 3D-модель цифри «7» (група КІ-407)
-// Студент: Микитич Михайло Васильович
-//
-//   прізвище     «Микитич»    — опуклий текст   (union,      виступає над гранню)
-//   ім'я         «Михайло»    — увігнутий текст (difference, заглиблення)
-//   по батькові  «Васильович» — наскрізний текст(difference, прорізає цифру)
-//
-// Усі розміри в мм. Змінні нижче — параметри моделі.
+H = 100;
+W = 70;
+BAR = 22;
+LEG_B = 18;
+LEG_W = 24;
+T = 10;
+R = 2;
 
-// ---- параметри цифри -------------------------------------------------------
-H       = 100;   // висота цифри
-W       = 70;    // ширина верхньої планки
-BAR     = 22;    // товщина верхньої планки
-LEG_B   = 18;    // ліва точка ніжки внизу
-LEG_W   = 24;    // ширина ніжки внизу (по горизонталі)
-T       = 10;    // товщина цифри (екструзія)
-R       = 2;     // радіус заокруглення кутів контуру
+FONT = "Arial:style=Bold";
+EMBOSS = 2;
+ENGRAVE = 2;
+SIZE_TOP = 7.5;
+SIZE_LEG = 7;
 
-// ---- параметри тексту ------------------------------------------------------
-FONT      = "Arial:style=Bold";
-EMBOSS    = 2;   // висота опуклого тексту
-ENGRAVE   = 2;   // глибина увігнутого тексту
-SIZE_TOP  = 7.5; // розмір літер на планці
-SIZE_LEG  = 7;   // розмір літер на ніжці
+LEG_TOP = H - BAR;
 
-// ---- 2D-контур цифри (аналог Polyline + REGION) ----------------------------
-// Точки обходу проти годинникової стрілки: верхня планка + похила ніжка.
-LEG_TOP = H - BAR;                       // висота, де ніжка сходиться з планкою
 module digit7_2d() {
-    offset(r = R) offset(delta = -R)     // заокруглені кути
+    offset(r = R) offset(delta = -R)
         polygon([
-            [0,              LEG_TOP],    // лівий нижній кут планки
-            [W - LEG_W,      LEG_TOP],    // внутрішній кут планки і ніжки
-            [LEG_B,          0],          // ліва точка ніжки внизу
-            [LEG_B + LEG_W,  0],          // права точка ніжки внизу
-            [W,              LEG_TOP + 4],// зовнішній край ніжки
-            [W,              H],          // правий верхній кут
-            [0,              H]           // лівий верхній кут
+            [0, LEG_TOP],
+            [W - LEG_W, LEG_TOP],
+            [LEG_B, 0],
+            [LEG_B + LEG_W, 0],
+            [W, LEG_TOP + 4],
+            [W, H],
+            [0, H]
         ]);
 }
 
-// напрямок і центр ніжки — для тексту по батькові
-LEG_DX    = (W - LEG_W / 2) - (LEG_B + LEG_W / 2);           // зсув осі ніжки по X (верх − низ)
-LEG_ANGLE = atan2(LEG_TOP, LEG_DX);                          // кут нахилу ніжки
-LEG_CY    = LEG_TOP * 0.45;                                  // висота центру напису
-LEG_CX    = (LEG_B + LEG_W / 2) + LEG_DX * LEG_CY / LEG_TOP; // центр ніжки на цій висоті
+LEG_DX = (W - LEG_W / 2) - (LEG_B + LEG_W / 2);
+LEG_ANGLE = atan2(LEG_TOP, LEG_DX);
+LEG_CY = LEG_TOP * 0.45;
+LEG_CX = (LEG_B + LEG_W / 2) + LEG_DX * LEG_CY / LEG_TOP;
 
 module label(txt, size) {
     text(txt, size = size, font = FONT, halign = "center", valign = "center");
 }
 
-// ---- 3D-модель -------------------------------------------------------------
 difference() {
     union() {
-        // базове тіло (аналог EXTRUDE)
         linear_extrude(height = T) digit7_2d();
 
-        // опукле прізвище (аналог EXTRUDE + UNION)
         translate([W / 2, H - BAR * 0.27, T])
             linear_extrude(height = EMBOSS) label("Микитич", SIZE_TOP);
     }
 
-    // увігнуте ім'я (аналог EXTRUDE + SUBTRACT на глибину ENGRAVE)
     translate([W / 2, LEG_TOP + BAR * 0.3, T - ENGRAVE])
         linear_extrude(height = ENGRAVE + 1) label("Михайло", SIZE_TOP);
 
-    // наскрізне по батькові (аналог EXTRUDE + SUBTRACT глибше за товщину)
     translate([LEG_CX, LEG_CY, -1])
         rotate([0, 0, LEG_ANGLE])
             linear_extrude(height = T + 2) label("Васильович", SIZE_LEG);
