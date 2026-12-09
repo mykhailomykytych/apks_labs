@@ -1,5 +1,4 @@
 @echo off
-rem Render digit7.scad with OpenSCAD: STL for the slicer and PNG previews for the report.
 setlocal
 cd /d "%~dp0"
 
